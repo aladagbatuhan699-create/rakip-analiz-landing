@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rakip Analiz — Trendyol &amp; Hepsiburada 1–3 Yıldız Kusur Analizi</title>
+  <meta name="description" content="Rakibin 1–3 yıldızlı yorumlarını saniyede yüzdeli kusur dağılımına ve tedarikçi QC listesine çevirin. Satıcı hesabına 0 erişim, otomatik yenileme yok." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Dark Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Rakip Analiz Ana Sayfa">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Rakip Analiz</span>
+      </a>
+      <nav class="nav-links" aria-label="Ana Menü">
+        <a href="#canli-ornekler">Canlı Örnekler</a>
+        <a href="#guven-farklar">Güven &amp; Farklar</a>
+        <a href="#fiyatlandirma">Fiyatlandırma</a>
+      </nav>
+      <a href="#waitlist" class="btn btn-aloe-pill btn-sm">Ücretsiz 3 Analiz Al</a>
+    </div>
+  </header>
+
+  <!-- TRACK 1: DARK HERO & INTERACTIVE CASE SHOWCASE -->
+  <main id="top">
+    <section class="track-dark hero-section" id="canli-ornekler">
+      <div class="container hero-grid">
+        <!-- Left Column -->
+        <div class="hero-copy">
+          <span class="eyebrow-pill">Trendyol + Hepsiburada · Sıfır Hesap Erişimi</span>
+          <h1>Rakibin 1–3 Yıldız Şikayetlerini Tedarikçi Listesine Çevir</h1>
+          <p class="hero-subtitle">
+            Satıcı paneline şifre veya API erişimi vermeden, yalnızca herkese açık Trendyol ve Hepsiburada ürün sayfalarındaki 1–3 yıldızlı yorumları tarayın; yüzdeli kusur dağılımını ve tedarikçiye doğrudan atılacak Kalite Kontrol (QC) listesini saniyede çıkarın.
+          </p>
+          <div class="hero-actions">
+            <a href="#waitlist" class="btn btn-aloe-pill">Ücretsiz 3 Analiz Al</a>
+            <button type="button" class="btn btn-outline-dark" data-open-intent-modal>349 TL Pro Ayırt</button>
+          </div>
+          <p class="hero-footnote">Kredi kartı gerekmez · Otomatik yenileme yok · Self-serve</p>
+        </div>
+
+        <!-- Right Column: Interactive Case Card (Rendered by app.js from PRODUCTS) -->
+        <div class="case-card" aria-live="polite">
+          <div class="case-tabs" role="tablist" aria-label="Canlı Vaka Örnekleri">
+            <button type="button" class="case-tab is-active" role="tab" aria-selected="true" data-product-id="spigen">
+              Spigen 45W (Hepsiburada)
+            </button>
+            <button type="button" class="case-tab" role="tab" aria-selected="false" data-product-id="framgan">
+              Framgan Tişört (Trendyol)
+            </button>
+          </div>
+          <div id="case-card-body" class="case-card-body"></div>
+        </div>
+      </div>
+
+      <!-- 3 Trust Shields -->
+      <div class="container shields-wrap" id="guven-farklar">
+        <div class="shields-grid">
+          <div class="shield-card">
+            <span class="shield-badge">0 Erişim</span>
+            <h3>Satıcı Hesabına Sıfır Erişim</h3>
+            <p>Mağaza şifresi, API anahtarı veya satıcı paneli yetkisi istemez. Yalnızca herkese açık ürün sayfasını okur.</p>
+          </div>
+          <div class="shield-card">
+            <span class="shield-badge">TY + HB</span>
+            <h3>Trendyol + Hepsiburada Birlikte</h3>
+            <p>Stok sayıları gizlendiğinde bile 1–3★ müşteri şikayetleri ürünün gerçek iade sebebini her iki pazaryerinde ortaya çıkarır.</p>
+          </div>
+          <div class="shield-card">
+            <span class="shield-badge">Ön Ödemeli</span>
+            <h3>Kart Kaydetme &amp; Otomatik Çekim Yok</h3>
+            <p>Abonelik tuzağı veya iptal stresi yok. 349 TL tek seferlik 30 günlük Pro Geçiş ile ne ödeyeceğinizi baştan bilirsiniz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACK 2: WARM CREAM PRICING, WAITLIST & FAQ -->
+    <section class="track-cream pricing-section" id="fiyatlandirma">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow-pill eyebrow-light">Şeffaf Ön Ödemeli Model</span>
+          <h2>Gizli Abonelik Yok. Önce Kendi Ürününde Test Et.</h2>
+          <p>Önce kredi kartsız 3 ücretsiz analizle doğruluğu görün; yalnızca işinize yararsa 30 günlük tek seferlik Pro Geçiş alın.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Free Tier -->
+          <article class="pricing-card">
+            <div class="pricing-top">
+              <span class="tier-tag">Başlangıç</span>
+              <h3>Ücretsiz Test</h3>
+              <div class="price-row">
+                <span class="price-amount">0 TL</span>
+                <span class="price-period">Kredi kartı gerekmez</span>
+              </div>
+              <p class="tier-desc">Kendi mağaza ürününüzde veya rakibinizde doğruluğu sıfır riskle ölçün.</p>
+            </div>
+            <ul class="tier-features">
+              <li>3 tam ürün analizi (Trendyol &amp; Hepsiburada)</li>
+              <li>1–3 yıldız yüzdeli kusur dağılımı</li>
+              <li>Hazır tedarikçi QC kontrol listesi</li>
+              <li>Satıcı hesabına sıfır erişim</li>
+            </ul>
+            <a href="#waitlist" class="btn btn-outline-light btn-full">Ücretsiz 3 Analiz Al</a>
+          </article>
+
+          <!-- Pro Tier (Featured Aloe) -->
+          <article class="pricing-card pricing-card-featured">
+            <div class="pricing-top">
+              <span class="tier-tag tier-tag-dark">Tekil v1 Paketi · İlk 50 Satıcı Bonusu</span>
+              <h3>30 Günlük Pro Geçiş</h3>
+              <div class="price-row">
+                <span class="price-amount">349 TL</span>
+                <span class="price-period">Tek seferlik ön ödeme</span>
+              </div>
+              <p class="tier-desc">Private-Label ürün araştıran ve tedarikçiye net kalite şartı koyan satıcılar için.</p>
+            </div>
+            <ul class="tier-features">
+              <li>30 gün sınırsız 1–3★ rakip kusur analizi</li>
+              <li>1 tıkla WhatsApp Tedarikçi QC şablonu</li>
+              <li><strong>Otomatik yenileme ve kart kaydetme yok</strong></li>
+              <li><strong>7 gün / &lt;10 analiz</strong> tek tık web form iade garantisi</li>
+              <li><strong>İlk 50 satıcıya özel:</strong> Trendyol &amp; HB Top 20 Kategori Şikayet Özeti</li>
+            </ul>
+            <button type="button" class="btn btn-primary-pill btn-full" data-open-intent-modal>
+              349 TL Pro Erken Erişim Ayırt
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waitlist Form Section -->
+    <section class="track-cream waitlist-section" id="waitlist">
+      <div class="container">
+        <div class="waitlist-box">
+          <div class="waitlist-info">
+            <span class="eyebrow-pill eyebrow-light">Erken Erişim &amp; 3 Ücretsiz Analiz</span>
+            <h2>Rakip Linkini Bırak, İlk 3 Analizini Ücretsiz Al</h2>
+            <p>
+              Kurulumda kredi kartı istenmez. E-posta adresinizi ve incelemek istediğiniz Trendyol veya Hepsiburada ürün linkini bırakın; erken erişim açıldığında ilk raporunuzu gönderelim.
+            </p>
+          </div>
+
+          <form id="waitlist-form" class="waitlist-form" novalidate>
+            <div class="form-group">
+              <label for="wl-email">E-posta Adresiniz</label>
+              <input id="wl-email" name="email" type="email" required placeholder="ornek@magazaniz.com" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="wl-url">Rakip Ürün URL'si (Trendyol veya Hepsiburada)</label>
+              <input id="wl-url" name="productUrl" type="url" required placeholder="https://www.trendyol.com/... veya https://www.hepsiburada.com/..." />
+            </div>
+            <div class="form-group">
+              <label for="wl-seller-type">Satıcı Tipiniz</label>
+              <select id="wl-seller-type" name="sellerType" required>
+                <option value="Private-Label">Private-Label (Kendi Markam)</option>
+                <option value="Çoklu Pazaryeri">Çoklu Pazaryeri (Trendyol + Hepsiburada)</option>
+                <option value="Diğer">Diğer / Ürün Araştırıyorum</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary-pill btn-full">3 Ücretsiz Analiz + Erken Erişim Al</button>
+            <p id="waitlist-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="track-cream faq-section" id="sss">
+      <div class="container">
+        <div class="section-header">
+          <h2>Sık Sorulan Sorular</h2>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>Trendyol veya Hepsiburada hesabım kısıtlanır mı?</summary>
+            <p>Hayır. Eklenti satıcı panelinize, şifrenize veya mağaza API'nize hiçbir erişim istemez. Yalnızca herkesin tarayıcıda görebildiği ürün sayfasındaki 1–3 yıldızlı yorumları sayfa içi hız sınırlarına uyarak okur.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Yorumları kopyalayıp ücretsiz ChatGPT'ye sormaktan farkı ne?</summary>
+            <p>ChatGPT'ye yüzlerce yorumu parça parça kopyalarken sayfa limitine takılır ve gerçek kusur yüzdesi çıkaramazsınız. Rakip Analiz tüm 1–3★ yorumları tarayıp kesin adet/yüzde dağılımı (ör. %38,8 kumaş inceliği) ve doğrudan tedarikçiye atılacak QC listesi üretir.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Otomatik yenileme veya kart kaydetme var mı?</summary>
+            <p>Kesinlikle yok. 349 TL'lik 30 Günlük Pro Geçiş tek seferlik ön ödemeli bir erişimdir. Süre dolduğunda kartınızdan habersiz çekim yapılmaz; sadece ihtiyacınız olduğunda tekrar alırsınız.</p>
+          </details>
+          <details class="faq-item">
+            <summary>7 gün iade garantisi nasıl işliyor?</summary>
+            <p>Pro Geçiş aldıktan sonraki ilk 7 gün içinde 10'dan az analiz yaptıysanız veya teknik bir sorun yaşarsanız, müşteri temsilcisiyle uğraşmadan tek tık web formu üzerinden koşulsuz iade talebi oluşturabilirsiniz.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="track-dark site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Rakip Analiz</strong>
+        <p>Trendyol &amp; Hepsiburada Private-Label satıcıları için 1–3★ kusur istihbaratı.</p>
+      </div>
+      <p class="footer-note">Self-serve · Sıfır hesap erişimi · Otomatik yenileme yok</p>
+    </div>
+  </footer>
+
+  <!-- Transparent 349 TL Pro Intent Modal -->
+  <div id="intent-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Pencereyi Kapat">&times;</button>
+      <span class="tier-tag tier-tag-dark">Ön Sıra &amp; Niyet Kaydı</span>
+      <h3 id="modal-title">349 TL Pro Erken Erişim Ayırt</h3>
+      <p class="modal-desc">
+        Şu an kart bilgisi alınmaz ve hiçbir ücret çekilmez. E-posta adresinizi bırakın; v1 açıldığında ilk 50 satıcıya özel <strong>Top 20 Kategori Şikayet Özeti</strong> bonusuyla tek seferlik ödeme bağlantısını iletelim.
+      </p>
+      <form id="intent-form" class="intent-form">
+        <div class="form-group">
+          <label for="intent-email">E-posta Adresiniz (İsteğe Bağlı)</label>
+          <input id="intent-email" name="email" type="email" placeholder="ornek@magazaniz.com" autocomplete="email" />
+        </div>
+        <button type="submit" class="btn btn-primary-pill btn-full">Ön Sıramı Kaydet (0 TL — Kartsız)</button>
+      </form>
+      <p id="intent-status" class="form-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

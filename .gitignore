@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Environment & Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Editors / IDEs
+.vscode/
+.idea/
+
+# Dependencies & Build / Deploy Caches
+node_modules/
+dist/
+.vercel/
+.wrangler/
+
+# Logs
+*.log
