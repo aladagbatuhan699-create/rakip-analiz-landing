@@ -1,7 +1,7 @@
 // Form endpoint: Web3Forms veya Formspree URL'si girildiğinde POST atar;
 // boş bırakıldığında localStorage fallback ile kırılmadan çalışır.
-const FORM_ENDPOINT = "";
-const WEB3FORMS_ACCESS_KEY = "";
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY = "1d60e1f8-d3ce-4fe7-942a-36903ac8005f";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -214,6 +214,13 @@ async function submitSubmission(payload) {
   const record = { ...payload, timestamp: new Date().toISOString() };
   if (WEB3FORMS_ACCESS_KEY) {
     record.access_key = WEB3FORMS_ACCESS_KEY;
+    record.from_name = "Rakip Analiz Landing";
+    record.subject =
+      payload.type === "waitlist"
+        ? "Rakip Analiz — Yeni 3 Ücretsiz Analiz Kaydı"
+        : payload.type === "intent"
+          ? "Rakip Analiz — 349 TL Pro Ön Sıra Kaydı"
+          : "Rakip Analiz — 349 TL Pro Buton Tıklaması";
   }
   safeSaveEvent(record);
 
@@ -228,6 +235,10 @@ async function submitSubmission(payload) {
   });
   if (!res.ok) {
     throw new Error("HTTP " + res.status);
+  }
+  const data = await res.json().catch(() => null);
+  if (data && data.success === false) {
+    throw new Error(data.message || "Form submission failed");
   }
   return { ok: true, mode: "remote" };
 }
@@ -295,10 +306,21 @@ function initIntentModal() {
   const openModal = async () => {
     modal.hidden = false;
     intentStatus.textContent = "";
+    let alreadyClicked = false;
     try {
-      await submitSubmission({ type: "intent_click", plan: "349_TL_30_Day_Pro" });
+      alreadyClicked = sessionStorage.getItem("rakip_analiz_intent_clicked") === "1";
+      if (!alreadyClicked) {
+        sessionStorage.setItem("rakip_analiz_intent_clicked", "1");
+      }
     } catch {
-      // Ignore background tracking error
+      // Depolama erişimi yoksa yine de tek seferlik gönderimi engelleme
+    }
+    if (!alreadyClicked) {
+      try {
+        await submitSubmission({ type: "intent_click", plan: "349_TL_30_Day_Pro" });
+      } catch {
+        // Ignore background tracking error
+      }
     }
   };
 
