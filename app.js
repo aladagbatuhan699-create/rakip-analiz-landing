@@ -210,8 +210,58 @@ function isValidMarketplaceUrl(rawUrl) {
   }
 }
 
+const ATTRIBUTION_KEY = "rakip_analiz_attribution";
+const UTM_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+
+function captureAttribution() {
+  const fallback = { referrer: document.referrer || "direct" };
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const utms = {};
+    let hasUtm = false;
+    UTM_PARAMS.forEach((key) => {
+      const val = params.get(key);
+      if (val) {
+        utms[key] = val;
+        hasUtm = true;
+      }
+    });
+
+    const existingRaw = sessionStorage.getItem(ATTRIBUTION_KEY);
+    if (hasUtm) {
+      const next = { ...utms, referrer: document.referrer || "direct" };
+      sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(next));
+      return next;
+    }
+    if (existingRaw) {
+      return JSON.parse(existingRaw);
+    }
+    sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(fallback));
+    return fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function getAttribution() {
+  try {
+    const raw = sessionStorage.getItem(ATTRIBUTION_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return { ...parsed, referrer: parsed.referrer || document.referrer || "direct" };
+    }
+  } catch {
+    // Depolama erişimi yoksa fallback dön
+  }
+  return { referrer: document.referrer || "direct" };
+}
+
 async function submitSubmission(payload) {
-  const record = { ...payload, timestamp: new Date().toISOString() };
+  const record = {
+    ...getAttribution(),
+    ...payload,
+    timestamp: new Date().toISOString()
+  };
   if (WEB3FORMS_ACCESS_KEY) {
     record.access_key = WEB3FORMS_ACCESS_KEY;
     record.from_name = "Rakip Analiz Landing";
@@ -266,6 +316,13 @@ function initWaitlistForm() {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (form.elements.botcheck && form.elements.botcheck.checked) {
+      form.reset();
+      statusEl.textContent = "Kaydınız alındı ✓ Erken erişim açıldığında 3 ücretsiz analiziniz gönderilecek.";
+      statusEl.className = "form-status is-success";
+      return;
+    }
+
     const email = document.getElementById("wl-email").value.trim();
     const productUrl = document.getElementById("wl-url").value.trim();
     const sellerType = document.getElementById("wl-seller-type").value;
@@ -283,6 +340,13 @@ function initWaitlistForm() {
       return;
     }
 
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.textContent : "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Gönderiliyor...";
+    }
+
     try {
       await submitSubmission({ type: "waitlist", email, productUrl, sellerType });
       statusEl.textContent = "Kaydınız alındı ✓ Erken erişim açıldığında 3 ücretsiz analiziniz gönderilecek.";
@@ -291,6 +355,11 @@ function initWaitlistForm() {
     } catch {
       statusEl.textContent = "Gönderim sırasında bir hata oluştu, lütfen tekrar deneyin.";
       statusEl.className = "form-status is-error";
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
     }
   });
 }
@@ -341,18 +410,39 @@ function initIntentModal() {
 
   intentForm.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (intentForm.elements.botcheck && intentForm.elements.botcheck.checked) {
+      intentForm.reset();
+      intentStatus.textContent =
+        "Ön sıranız kaydedildi — kart bilgisi alınmadı, hiçbir ücret çekilmedi.";
+      intentStatus.className = "form-status is-success";
+      return;
+    }
+
     const email = document.getElementById("intent-email").value.trim();
     if (email && !EMAIL_REGEX.test(email)) {
       intentStatus.textContent = "Lütfen geçerli bir e-posta adresi girin veya alanı boş bırakın.";
       intentStatus.className = "form-status is-error";
       return;
     }
+
+    const submitBtn = intentForm.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.textContent : "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Gönderiliyor...";
+    }
+
+    const payload = {
+      type: "intent",
+      plan: "349_TL_30_Day_Pro",
+      contactStatus: email ? "eposta_birakildi" : "anonim_on_sira"
+    };
+    if (email) {
+      payload.email = email;
+    }
+
     try {
-      await submitSubmission({
-        type: "intent",
-        plan: "349_TL_30_Day_Pro",
-        email: email || "anonim"
-      });
+      await submitSubmission(payload);
       intentStatus.textContent =
         "Ön sıranız kaydedildi — kart bilgisi alınmadı, hiçbir ücret çekilmedi.";
       intentStatus.className = "form-status is-success";
@@ -360,11 +450,17 @@ function initIntentModal() {
     } catch {
       intentStatus.textContent = "Kayıt sırasında hata oluştu, lütfen tekrar deneyin.";
       intentStatus.className = "form-status is-error";
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
     }
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  captureAttribution();
   initTabs();
   initWaitlistForm();
   initIntentModal();
